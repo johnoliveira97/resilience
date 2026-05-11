@@ -1,0 +1,71 @@
+server:
+  port: 8080
+
+base-url: http://localhost:8081
+
+spring:
+  cloud:
+    openfeign:
+      okhttp:
+        enabled: true
+      # Se ficar true, o Feign pode gerar NoFallbackAvailableException ou mascarar o fallback do Service.
+      circuitbreaker:
+        enabled: false
+      client:
+        config:
+          serviceB:
+            connectTimeout: 1000
+            readTimeout: 2000
+            loggerLevel: full
+
+logging:
+  level:
+    com.example.servicea: INFO
+    com.example.servicea.client.ServiceAFeignClient: DEBUG
+
+management:
+  health:
+    circuitbreakers:
+      enabled: true
+    ratelimiters:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      serviceA:
+        registerHealthIndicator: true
+        eventConsumerBufferSize: 10
+        failureRateThreshold: 50
+        minimumNumberOfCalls: 5
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 5s
+        permittedNumberOfCallsInHalfOpenState: 3
+        slidingWindowSize: 10
+        slidingWindowType: COUNT_BASED
+  retry:
+    instances:
+      serviceA:
+        maxAttempts: 3
+        waitDuration: 1s
+  ratelimiter:
+    instances:
+      serviceA:
+        registerHealthIndicator: true
+        limitForPeriod: 5
+        limitRefreshPeriod: 10s
+        timeoutDuration: 0
+  thread-pool-bulkhead:
+    instances:
+      serviceA:
+        coreThreadPoolSize: 2
+        maxThreadPoolSize: 4
+        queueCapacity: 5
+        keepAliveDuration: 20s
