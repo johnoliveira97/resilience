@@ -33,7 +33,14 @@ public class RedisConfiguration {
             @Value("${app.redis.reconnect.max-delay:10s}") Duration maxDelay
     ) {
         return DefaultClientResources.builder()
-                .reconnectDelay(Delay.exponential(minDelay, maxDelay))
+                .reconnectDelay(
+                        Delay.exponential(
+                                minDelay,
+                                maxDelay,
+                                2,
+                                java.util.concurrent.TimeUnit.SECONDS
+                        )
+                )
                 .build();
     }
 
