@@ -4,6 +4,11 @@ server:
 spring:
   application:
     name: cart
+
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
   datasource:
     url: jdbc:h2:mem:cartdb
     driver-class-name: org.h2.Driver
