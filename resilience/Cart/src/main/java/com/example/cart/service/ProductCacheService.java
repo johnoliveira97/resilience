@@ -25,7 +25,7 @@ public class ProductCacheService {
     private static final Logger log = LoggerFactory.getLogger(ProductCacheService.class);
 
     private static final Duration PRODUCT_CACHE_BASE_TTL = Duration.ofMinutes(5);
-    private static final Duration PRODUCT_CACHE_JITTER_LIMIT = Duration.ofSeconds(60);
+    private static final Duration PRODUCT_CACHE_JITTER_LIMIT = Duration.ofSeconds(30);
     private static final Duration CACHE_LOCK_TTL = Duration.ofSeconds(10);
     private static final Duration CACHE_LOCK_WAIT_LIMIT = Duration.ofSeconds(1);
     private static final Duration CACHE_LOCK_RETRY_INTERVAL = Duration.ofMillis(100);
